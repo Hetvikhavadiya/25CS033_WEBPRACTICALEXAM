@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Registration</title>
+
+    <style>
+        body {
+            font-family: Arial;
+
+            /* BUG 1 FIX:
+               Earlier : was missing after background-color.
+               I added : between property and value. */
+            background-color: #f2f2f2;
+        }
+
+        /* BUG 2 FIX:
+           HTML heading has id="student-title",
+           so I used #student-title instead of .student-title. */
+        #student-title {
+            text-align: center;
+            color: darkblue;
+        }
+
+        /* BUG 3 FIX:
+           Form has id="studentForm",
+           so I used #studentForm as CSS selector. */
+        #studentForm {
+            width: 450px;
+            border: 2px solid black;
+
+            /* BUG 4 FIX:
+               Earlier padding used = instead of :.
+               Correct CSS syntax is property: value. */
+            padding: 20px;
+
+            margin: 20px auto;
+        }
+
+        .input-box {
+            margin-bottom: 12px;
+        }
+
+        #resultBox {
+            width: 450px;
+            border: 1px solid green;
+            padding: 15px;
+            margin: 20px auto;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1 id="student-title">Student Registration Form</h1>
+
+<form id="studentForm">
+
+    <div class="input-box">
+        <label for="studentName">Student Name:</label>
+
+        <!-- BUG 6 FIX:
+             Earlier id was studentname.
+             JavaScript was using studentName.
+             I changed it to studentName so both match.
+             
+             BUG 8 FIX:
+             Added required because Student Name cannot be empty. -->
+        <input type="text" id="studentName" required>
+    </div>
+
+
+    <div class="input-box">
+        <label for="email">Email:</label>
+
+        <!-- BUG 7 FIX:
+             Changed type from text to email.
+             
+             BUG 8 FIX:
+             Added required because Email cannot be empty. -->
+        <input type="email" id="email" required>
+    </div>
+
+
+    <div class="input-box">
+        <label for="mobile">Mobile Number:</label>
+        <input type="number" id="mobile">
+    </div>
+
+
+    <div class="input-box">
+        <label for="dob">Date of Birth:</label>
+
+        <!-- BUG 7 FIX:
+             Changed type from text to date. -->
+        <input type="date" id="dob">
+    </div>
+
+
+    <div class="input-box">
+        <label for="course">Course:</label>
+
+        <!-- BUG 8 FIX:
+             Added required because Course cannot be empty. -->
+        <select id="course" required>
+            <option value="">Select Course</option>
+            <option value="BCA">BCA</option>
+            <option value="MCA">MCA</option>
+            <option value="BTech">B.Tech</option>
+        </select>
+    </div>
+
+
+    <div class="input-box">
+        <label>Expertise:</label>
+
+        <input type="checkbox" id="html" value="HTML"> HTML
+        <input type="checkbox" id="css" value="CSS"> CSS
+        <input type="checkbox" id="js" value="JavaScript"> JavaScript
+    </div>
+
+
+    <!-- BUG 5 FIX:
+         Earlier onclick called submitStudent(),
+         but our function is showStudent().
+         So I changed it to showStudent().
+         
+         BUG 14 FIX:
+         Earlier button type was submit.
+         It could reload the page and remove the result.
+         Changed it to type="button". -->
+
+    <button type="button" onclick="showStudent()">
+        Register Student
+    </button>
+
+</form>
+
+
+<div id="resultBox">
+    Registration information will appear here.
+</div>
+
+
+<script>
+
+function showStudent() {
+
+    // Get Student Name from HTML using its ID.
+    var name =
+        document.getElementById("studentName").value;
+
+
+    // Get Email from HTML using its ID.
+    let email =
+        document.getElementById("email").value;
+
+
+    // Get Mobile Number.
+    const mobile =
+        document.getElementById("mobile").value;
+
+
+    // Get Date of Birth.
+    let dob =
+        document.getElementById("dob").value;
+
+
+    // Get selected Course.
+    var course =
+        document.getElementById("course").value;
+
+
+    // BUG 11 FIX:
+    // Earlier condition used &&.
+    // I changed it to || because registration must stop
+    // if either Name OR Email is empty.
+
+    if (name.trim() == "" || email.trim() == "") {
+        alert("Student Name and Email are required");
+        return;
+    }
+
+
+    // Get Semester using prompt().
+    var semester =
+        prompt("Enter Current Semester");
+
+
+    // BUG 12 FIX:
+    // prompt() returns null when user presses Cancel.
+    // I check both Cancel and empty input.
+    // return stops the registration.
+
+    if (semester === null || semester.trim() === "") {
+        alert("Semester not entered");
+        return;
+    }
+
+
+    // Remove extra spaces from semester.
+    semester = semester.trim();
+
+
+    // BUG 13 FIX:
+    // Create an array to store selected expertise.
+    var expertise = [];
+
+
+    // Check whether HTML checkbox is selected.
+    if (document.getElementById("html").checked) {
+        expertise.push("HTML");
+    }
+
+
+    // Check whether CSS checkbox is selected.
+    if (document.getElementById("css").checked) {
+        expertise.push("CSS");
+    }
+
+
+    // Check whether JavaScript checkbox is selected.
+    // The actual ID in our HTML is "js".
+    if (document.getElementById("js").checked) {
+        expertise.push("JavaScript");
+    }
+
+
+    // BUG 13 FIX:
+    // At least one expertise must be selected.
+    if (expertise.length === 0) {
+        alert("Please select at least one expertise.");
+        return;
+    }
+
+
+    // BUG 10 FIX:
+    // Earlier the message asked about cancelling registration.
+    // Now it correctly asks about submitting registration.
+
+    var choice =
+        confirm("Do you want to submit the registration?");
+
+
+    // If user clicks Cancel, stop registration.
+    if (choice == false) {
+        return;
+    }
+
+
+    // BUG 9 FIX:
+    // Earlier result ID was "result".
+    // Actual HTML ID is "resultBox".
+    //
+    // Also earlier property was innerHtml.
+    // Correct property is innerHTML.
+
+    document.getElementById("resultBox").innerHTML =
+
+        "<h2>Student Information</h2>" +
+
+        "Name: " + name +
+
+        "<br>Email: " + email +
+
+        "<br>Mobile: " + mobile +
+
+        "<br>DOB: " + dob +
+
+        "<br>Course: " + course +
+
+        "<br>Semester: " + semester +
+
+        // BUG 13 FIX:
+        // Display selected expertise in the result.
+        "<br>Expertise: " + expertise.join(", ");
+
+
+    // BUG 15 FIX:
+    // After displaying the result, show success message.
+    alert("Registration successful!");
+
+}
+
+</script>
+
+</body>
+</html>

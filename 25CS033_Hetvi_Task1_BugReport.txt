@@ -1,0 +1,74 @@
+INTERNAL PRACTICAL EXAM — BUG REPORT
+
+Enrollment No.: 25CS033
+Student Name: Hetvi Khavadiya
+Assigned Task: Task 1 - Student Registration
+Date: 26/08/2026
+
+---------------------------------------------------------------------------
+Bug No. | Level | Error / Problem Found | Correction Made | Reason
+---------------------------------------------------------------------------
+
+1. | Simple | background-color was missing the colon (:). |
+    Changed background-color #f2f2f2; to background-color: #f2f2f2;. |
+    CSS property and value must be separated by a colon.
+
+2. | Simple | CSS used .student-title, but the heading has id="student-title". |
+    Changed .student-title to #student-title. |
+    # is used to select an HTML element by ID.
+
+3. | Simple | The form selector studentForm did not match the form ID. |
+    Changed studentForm to #studentForm. |
+    An HTML ID must be selected using #.
+
+4. | Simple | The padding property used = instead of :. |
+    Changed padding = 20px; to padding: 20px;. |
+    CSS declarations use a colon between property and value.
+
+5. | Simple | The button called submitStudent(), but the JavaScript function is showStudent(). |
+    Changed onclick to call showStudent(). |
+    The onclick event must call the existing JavaScript function.
+
+6. | Medium | Student Name used id="studentname", while JavaScript searched for studentName. |
+    Changed the input ID to studentName. |
+    getElementById() requires an exact ID match.
+
+7. | Medium | Email and Date of Birth used type="text". |
+    Changed Email to type="email" and Date of Birth to type="date". |
+    These are the appropriate HTML5 input controls.
+
+8. | Medium | Student Name, Email and Course were not properly enforced as required fields. |
+    Added required validation and JavaScript validation. |
+    Registration must not continue when a required field is empty.
+
+9. | Medium | JavaScript used the wrong result ID and used innerHtml instead of innerHTML. |
+    Changed result to resultBox and innerHtml to innerHTML. |
+    The DOM ID must match the HTML and innerHTML is the correct property.
+
+10. | Medium | The confirmation asked about cancelling registration instead of submitting it. |
+     Changed it to "Do you want to submit the registration?" and stopped when Cancel is selected. |
+     Registration must continue only when the user selects OK.
+
+11. | Difficult | The validation used && for empty Student Name and Email. |
+     Changed && to ||. |
+     Registration must stop if either Student Name or Email is missing.
+
+12. | Difficult | Empty semester and Cancel from prompt() were not properly handled. |
+     Checked for null and empty semester, displayed an alert and used return. |
+     A valid semester is required before registration can continue.
+
+13. | Difficult | Expertise checkboxes were not processed or displayed. |
+     Used DOM access and checked the selected HTML, CSS and JavaScript checkboxes. Added a check requiring at least one expertise. |
+     At least one expertise must be selected and displayed in the result.
+
+14. | Difficult | The registration button used type="submit", which could reload the form. |
+     Changed the button type to type="button". |
+     The JavaScript registration should run without submitting and reloading the form.
+
+15. | Difficult | The registration process did not follow the required sequence. |
+     Corrected the order to validate fields, get and validate semester, check expertise, ask confirmation, display the result and show the success alert. |
+     The application must follow the specified registration flow.
+
+---------------------------------------------------------------------------
+END OF BUG REPORT
+---------------------------------------------------------------------------
